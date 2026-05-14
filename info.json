@@ -1,0 +1,583 @@
+{
+    "name": "ivanti-service-manager",
+    "version": "1.0.0",
+    "label": "Ivanti Service Manager",
+    "description": "Ivanti ITSM is an IT Service Management (ITSM) solution designed to help organizations manage and streamline their IT services and operations. This connector is designed to manage and automate ticket-based operations.",
+    "publisher": "",
+    "icon_small_name": {
+        "name": "small.png",
+        "content": ""
+    },
+    "icon_large_name": {
+        "name": "large.png",
+        "content": ""
+    },
+    "id": 86,
+    "configuration": {
+        "fields": [
+            {
+                "title": "Server URL",
+                "type": "text",
+                "name": "server_url",
+                "required": true,
+                "visible": true,
+                "editable": true,
+                "value": "https://api.ivanti.com"
+            },
+            {
+                "title": "API Token",
+                "type": "password",
+                "name": "token",
+                "required": true,
+                "visible": true,
+                "editable": true
+            },
+            {
+                "title": "Verify SSL",
+                "type": "checkbox",
+                "name": "verify_ssl",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": true
+            }
+        ]
+    },
+    "operations": [
+        {
+            "title": "Get Caller Requested For Employee",
+            "operation": "get_caller_requested_for_employee",
+            "description": "Retrieve the RecID of the employee who is reporting the incident. This value is used for both the ProfileLink (Requested For) and AlternateContactLink (Requested By) fields.",
+            "parameters": [
+                {
+                    "title": "Display Name",
+                    "type": "text",
+                    "name": "displayName",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false
+        },
+        {
+            "title": "Get All Employees",
+            "operation": "get_all_employees",
+            "description": "Retrieve the RecID of all the employees.",
+            "parameters": [],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get Urgency",
+            "operation": "get_urgency",
+            "description": "Retrieve the RecID for the desired Urgency value.",
+            "parameters": [
+                {
+                    "title": "Urgency",
+                    "type": "select",
+                    "name": "urgency",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": "Low",
+                    "options": [
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Urgency Values",
+            "operation": "get_all_urgency_values",
+            "description": "Get all available urgency values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Impact",
+            "operation": "get_impact",
+            "description": "Retrieve the RecID for the desired Impact value.",
+            "parameters": [
+                {
+                    "title": "Impact",
+                    "type": "select",
+                    "name": "impact",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": "Low",
+                    "options": [
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Impact Values",
+            "operation": "get_all_impact_values",
+            "description": "Get all available Impact values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Service",
+            "operation": "get_service",
+            "description": "Retrieve the RecID for the desired Service value.",
+            "parameters": [
+                {
+                    "title": "Service Name",
+                    "type": "text",
+                    "name": "service",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Service Values",
+            "operation": "get_all_service_values",
+            "description": "Get all available Service values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Category",
+            "operation": "get_category",
+            "description": "Retrieve the RecID for the desired Category value. Categories are linked to Services. Always include the Service name as an additional filter to ensure the correct Category RecID is returned.",
+            "parameters": [
+                {
+                    "title": "Category",
+                    "type": "text",
+                    "name": "category",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service Name",
+                    "type": "text",
+                    "name": "service",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Category Values",
+            "operation": "get_all_category_values",
+            "description": "Get all available Category values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Subcategory",
+            "operation": "get_subcategory",
+            "description": "Retrieve the RecID for the desired Subcategory value. SubCategories are filtered by both Service and Category for accuracy.",
+            "parameters": [
+                {
+                    "title": "SubCategory",
+                    "type": "text",
+                    "name": "subcategory",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Category",
+                    "type": "text",
+                    "name": "category",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service Name",
+                    "type": "text",
+                    "name": "service",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Subcategory Values",
+            "operation": "get_all_subcategory_values",
+            "description": "Get all available Subcategory values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Incident Type",
+            "operation": "get_incident_type",
+            "description": "Retrieve the RecID for the desired Incident Type classification.",
+            "parameters": [
+                {
+                    "title": "Incident Type",
+                    "type": "text",
+                    "name": "incident_type",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Incident Type Values",
+            "operation": "get_all_incident_type_values",
+            "description": "Get all available Incident Type values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Support Group",
+            "operation": "get_support_group",
+            "description": "Retrieve the RecID of the support team that will own the incident.",
+            "parameters": [
+                {
+                    "title": "Team",
+                    "type": "text",
+                    "name": "team",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Support Group Values",
+            "operation": "get_all_support_group_values",
+            "description": "Get all available Support Group values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Service Impacted",
+            "operation": "get_service_impacted",
+            "description": "Retrieve the RecID of the service that is impacted by this incident.",
+            "parameters": [
+                {
+                    "title": "Service Impacted",
+                    "type": "service_impacted",
+                    "name": "team",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Service Impacted Values",
+            "operation": "get_all_service_impacted_values",
+            "description": "Get all available Service Impacted values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Get Source",
+            "operation": "get_source",
+            "description": "Retrieve the RecID of the source channel for this incident.",
+            "parameters": [
+                {
+                    "title": "Source",
+                    "type": "source",
+                    "name": "team",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "investigation"
+        },
+        {
+            "title": "Get All Source Values",
+            "operation": "get_all_source_values",
+            "description": "Get all available Source values.",
+            "parameters": [],
+            "open": false,
+            "category": "utilities"
+        },
+        {
+            "title": "Create Incident",
+            "operation": "create_incident",
+            "description": "Create an Incident",
+            "parameters": [
+                {
+                    "title": "Subject",
+                    "type": "text",
+                    "name": "subject",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Symptom",
+                    "type": "text",
+                    "name": "symptom",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Profile Link RecID",
+                    "type": "text",
+                    "name": "profileLinkRecID",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Profile Link Category",
+                    "type": "text",
+                    "name": "profileLinkCategory",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service",
+                    "type": "text",
+                    "name": "service",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service Valid",
+                    "type": "text",
+                    "name": "serviceValid",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Category",
+                    "type": "text",
+                    "name": "category",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Category Valid",
+                    "type": "text",
+                    "name": "categoryValid",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Owner Team",
+                    "type": "text",
+                    "name": "ownerTeam",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Owner Team Valid",
+                    "type": "text",
+                    "name": "ownerTeamValid",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Source",
+                    "type": "text",
+                    "name": "source",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Source Valid",
+                    "type": "text",
+                    "name": "sourceValid",
+                    "required": true,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Alternate Contact Link RecID",
+                    "type": "text",
+                    "name": "alternateContactLinkRecID",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Alternate Contact Link Category",
+                    "type": "text",
+                    "name": "alternateContactLinkCategory",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Urgency",
+                    "type": "text",
+                    "name": "urgency",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Urgency Valid",
+                    "type": "text",
+                    "name": "urgencyValid",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Impact",
+                    "type": "text",
+                    "name": "impact",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Impact Valid",
+                    "type": "text",
+                    "name": "impactValid",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "SubCategory",
+                    "type": "text",
+                    "name": "subCategory",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "SubCategory Valid",
+                    "type": "text",
+                    "name": "subCategoryValid",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Incident Type",
+                    "type": "text",
+                    "name": "incidentType",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Incident Type Valid",
+                    "type": "text",
+                    "name": "incidentTypeValid",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service Impacted",
+                    "type": "text",
+                    "name": "serviceImpacted",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                },
+                {
+                    "title": "Service Impacted Valid",
+                    "type": "text",
+                    "name": "serviceImpactedValid",
+                    "required": false,
+                    "visible": true,
+                    "editable": true,
+                    "value": ""
+                }
+            ],
+            "open": false,
+            "category": "utilities"
+        }
+    ],
+    "category": [
+        "Ticket Management",
+        "IT Service Management"
+    ],
+    "contributor": null,
+    "active": true,
+    "cs_compatible": true,
+    "system": false,
+    "playbook_collections": [],
+    "icon_small": "",
+    "icon_large": "",
+    "help_online": "",
+    "vendor_version": null,
+    "contributers": "Reem Moustafa"
+}
